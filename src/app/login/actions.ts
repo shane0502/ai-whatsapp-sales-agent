@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createSupabaseAuthClient } from "@/lib/supabase/auth";
 
 function getSiteUrl(origin: string | null) {
-  return process.env.NEXT_PUBLIC_SITE_URL || origin || "http://localhost:3000";
+  return origin || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 }
 
 export async function signInWithEmail(formData: FormData) {
