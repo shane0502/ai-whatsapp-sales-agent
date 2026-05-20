@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { AiReplyDemo } from "@/components/ai-reply-demo";
 import { SiteHeader } from "@/components/site-header";
 import { createSupabaseAuthClient } from "@/lib/supabase/auth";
 
@@ -128,6 +129,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                   AI drafts a concise qualification reply.
                 </div>
               </div>
+              <AiReplyDemo />
             </section>
           </div>
 

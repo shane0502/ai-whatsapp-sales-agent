@@ -6,13 +6,17 @@ export type BasicChatInput = {
   language?: string;
 };
 
+const MAX_MESSAGE_LENGTH = 600;
+const AI_MODEL = "gpt-5-nano";
+
 export async function generateBasicReply(input: BasicChatInput) {
   const openai = createOpenAIClient();
   const businessName = input.businessName || "the business";
   const language = input.language || "the customer's language";
+  const customerMessage = input.customerMessage.slice(0, MAX_MESSAGE_LENGTH);
 
   const response = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
+    model: AI_MODEL,
     temperature: 0.4,
     max_tokens: 120,
     messages: [
@@ -26,7 +30,7 @@ export async function generateBasicReply(input: BasicChatInput) {
       },
       {
         role: "user",
-        content: input.customerMessage
+        content: customerMessage
       }
     ]
   });
